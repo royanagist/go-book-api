@@ -1,0 +1,90 @@
+### Book Service API - Testing Examples
+### Use this file with REST Client extension in VSCode or similar tools
+
+@baseUrl = http://localhost:8080/api/v1
+@contentType = application/json
+
+### Health Check
+GET http://localhost:8080/health
+
+### 1. Create a new book
+POST {{baseUrl}}/books
+Content-Type: {{contentType}}
+
+{
+  "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+  "description": "Classic book on software design patterns",
+  "published_date": "1994-10-31T00:00:00Z",
+  "isbn": "9780201633610",
+  "author_ids": ["550e8400-e29b-41d4-a716-446655440002"],
+  "category_ids": ["550e8400-e29b-41d4-a716-446655440013"]
+}
+
+### 2. Get all books (first page)
+GET {{baseUrl}}/books?page=1&limit=10
+
+### 3. Get all books (second page)
+GET {{baseUrl}}/books?page=2&limit=5
+
+### 4. Search books by title
+GET {{baseUrl}}/books?search=clean&page=1&limit=10
+
+### 5. Get a specific book by ID (use sample book ID)
+GET {{baseUrl}}/books/550e8400-e29b-41d4-a716-446655440021
+
+### 6. Update a book
+PUT {{baseUrl}}/books/550e8400-e29b-41d4-a716-446655440021
+Content-Type: {{contentType}}
+
+{
+  "title": "Clean Code - Updated Edition",
+  "description": "Updated description for Clean Code book"
+}
+
+### 7. Update book with authors and categories
+PUT {{baseUrl}}/books/550e8400-e29b-41d4-a716-446655440021
+Content-Type: {{contentType}}
+
+{
+  "author_ids": ["550e8400-e29b-41d4-a716-446655440001"],
+  "category_ids": ["550e8400-e29b-41d4-a716-446655440011", "550e8400-e29b-41d4-a716-446655440012"]
+}
+
+### 8. Delete a book (soft delete)
+DELETE {{baseUrl}}/books/550e8400-e29b-41d4-a716-446655440022
+
+### 9. Try to get deleted book (should return 404)
+GET {{baseUrl}}/books/550e8400-e29b-41d4-a716-446655440022
+
+### 10. Create book with validation error (missing required field)
+POST {{baseUrl}}/books
+Content-Type: {{contentType}}
+
+{
+  "title": "",
+  "isbn": "123"
+}
+
+### 11. Create book with duplicate ISBN (should fail)
+POST {{baseUrl}}/books
+Content-Type: {{contentType}}
+
+{
+  "title": "Duplicate ISBN Test",
+  "isbn": "9780132350884",
+  "author_ids": ["550e8400-e29b-41d4-a716-446655440001"]
+}
+
+### Sample UUIDs for testing:
+# Books:
+#   550e8400-e29b-41d4-a716-446655440021 - Clean Code
+#   550e8400-e29b-41d4-a716-446655440022 - Refactoring
+#
+# Authors:
+#   550e8400-e29b-41d4-a716-446655440001 - Robert C. Martin
+#   550e8400-e29b-41d4-a716-446655440002 - Martin Fowler
+#
+# Categories:
+#   550e8400-e29b-41d4-a716-446655440011 - Programming
+#   550e8400-e29b-41d4-a716-446655440012 - Software Engineering
+#   550e8400-e29b-41d4-a716-446655440013 - Design Patterns
